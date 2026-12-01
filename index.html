@@ -1,565 +1,72 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Felices 4 mesecitos, mi chiquita hermosa 💚</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg1:#f5faf3; --bg2:#e7f2e3; --pink:#a8d5a2; --deep:#4a8f5c; --deeper:#2f6a44;
-    --text:#3f5a46; --soft:#6d8a74; --card:#fffdfb;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Quicksand',system-ui,sans-serif;
-    color:var(--text);
-    background:
-      radial-gradient(900px 500px at 15% -5%, #dcf0d8 0%, transparent 60%),
-      radial-gradient(900px 600px at 90% 10%, #f2f7df 0%, transparent 55%),
-      radial-gradient(1000px 700px at 50% 110%, #e3f2e0 0%, transparent 60%),
-      linear-gradient(180deg, var(--bg1), var(--bg2));
-    min-height:100vh; overflow-x:hidden;
-  }
-
-  /* ---------- pétalos cayendo ---------- */
-  #petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-  .fall{position:absolute;top:-8vh;animation:fall linear infinite}
-  .fall svg{animation:flutter ease-in-out infinite;transform-origin:center;opacity:.85}
-  @keyframes fall{to{transform:translateY(120vh)}}
-  @keyframes flutter{
-    0%,100%{transform:translateX(-14px) rotate(-16deg)}
-    50%{transform:translateX(14px) rotate(18deg)}
-  }
-
-  /* ---------- estructura ---------- */
-  main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 20px 50px}
-  section{margin:52px 0}
-
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s ease}
-  .reveal.visible{opacity:1;transform:none}
-
-  /* ---------- hero ---------- */
-  .hero{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
-  .hero h1{
-    font-family:'Caveat',cursive;font-size:clamp(2.6rem,7vw,4.6rem);color:var(--deeper);
-    text-shadow:0 2px 0 #fff, 0 10px 30px rgba(47,106,68,.25);line-height:1.1;
-  }
-  .hero p.sub{font-size:clamp(1rem,2.4vw,1.25rem);color:var(--soft);max-width:560px;font-weight:500}
-  .chip{
-    display:inline-flex;align-items:center;gap:10px;background:#ffffffcc;backdrop-filter:blur(6px);
-    border:1px solid #cfe8cb;border-radius:999px;padding:10px 22px;font-weight:700;color:var(--deep);
-    box-shadow:0 8px 24px rgba(47,106,68,.15);font-size:1rem;
-  }
-  .chip .heart{animation:beat 1.2s ease-in-out infinite;display:inline-block}
-  @keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.25)}40%{transform:scale(1)}}
-  .scroll-hint{margin-top:8px;color:var(--soft);font-size:.95rem;animation:bobY 2.2s ease-in-out infinite;text-decoration:none}
-  @keyframes bobY{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
-
-  /* ---------- ramo ---------- */
-  .bouquet-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
-  .bouquet-wrap::before{
-    content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);
-    width:360px;height:360px;border-radius:50%;pointer-events:none;
-    background:radial-gradient(circle, rgba(130,190,130,.22) 0%, rgba(180,220,170,.10) 45%, transparent 70%);
-    filter:blur(8px);
-  }
-  .sec-title{font-family:'Caveat',cursive;font-size:clamp(2rem,5vw,3.2rem);color:var(--deeper);text-align:center}
-  .sec-sub{text-align:center;color:var(--soft);margin-bottom:8px;font-weight:500}
-  #bouquet{width:min(460px,88vw);height:auto;filter:drop-shadow(0 24px 30px rgba(60,110,60,.25));cursor:pointer;animation:bob 6s ease-in-out infinite;transition:transform .3s}
-  #bouquet:hover{transform:scale(1.02) rotate(-.5deg)}
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(.6deg)}}
-  .flower{transform-box:fill-box;transform-origin:50% 92%;animation:swayF ease-in-out infinite}
-  @keyframes swayF{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.2deg)}}
-  .leaf{transform-box:fill-box;transform-origin:0 50%;animation:swayL ease-in-out infinite}
-  @keyframes swayL{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3deg)}}
-  #bouquet-hint{color:var(--soft);font-size:.95rem;margin-top:2px}
-  .toast{
-    position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
-    background:#fff;border:1px solid #cfe8cb;color:var(--deep);font-weight:700;
-    padding:12px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(47,106,68,.25);
-    opacity:0;pointer-events:none;transition:all .35s ease;z-index:50;font-size:1rem;
-  }
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  .burst{position:fixed;z-index:60;pointer-events:none;font-size:22px;will-change:transform,opacity}
-
-  /* ---------- carta ---------- */
-  .letter{
-    background:var(--card);border-radius:26px;padding:clamp(28px,5vw,56px);max-width:720px;margin:0 auto;
-    box-shadow:0 20px 50px rgba(47,106,68,.14), 0 2px 0 #eaf6e8 inset;position:relative;
-    border:1px solid #d9ecd6;
-  }
-  .letter::before{
-    content:"";position:absolute;inset:12px;border:1.5px dashed #c4e2c0;border-radius:18px;pointer-events:none;
-  }
-  .letter .seal{
-    position:absolute;top:-26px;left:50%;transform:translateX(-50%);
-    width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fce9c,var(--deep) 70%);
-    display:flex;align-items:center;justify-content:center;font-size:24px;
-    box-shadow:0 10px 20px rgba(47,106,68,.4);animation:beat 1.6s ease-in-out infinite;
-  }
-  .letter p{line-height:1.9;font-size:1.05rem;margin:14px 0}
-  .letter .sign{font-family:'Caveat',cursive;font-size:1.9rem;color:var(--deep);text-align:right;margin-top:20px}
-
-  /* ---------- collage ---------- */
-  .collage{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:10px 0 24px}
-  .polaroid{
-    background:#fff;padding:10px 10px 12px;border-radius:6px;cursor:pointer;
-    box-shadow:0 14px 30px rgba(120,70,90,.18), 0 2px 6px rgba(120,70,90,.1);
-    transform:rotate(var(--rot,0deg));transition:transform .35s ease, box-shadow .35s ease;
-    width:218px;position:relative;
-  }
-  .polaroid:hover{transform:rotate(0deg) scale(1.08);z-index:5;box-shadow:0 24px 44px rgba(120,70,90,.28)}
-  .polaroid .ph{width:100%;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:#eef7ec;display:flex;align-items:center;justify-content:center}
-  .polaroid img{width:100%;height:100%;object-fit:cover;display:block}
-  .ph-fb{display:flex;flex-direction:column;align-items:center;gap:6px;color:#86b483;font-size:2rem}
-  .ph-fb small{font-size:.75rem;font-weight:600}
-  .tape{
-    position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(var(--tr,-4deg));
-    width:84px;height:26px;background:rgba(150,195,145,.55);backdrop-filter:blur(1px);
-    border-left:2px dashed rgba(255,255,255,.5);border-right:2px dashed rgba(255,255,255,.5);
-    box-shadow:0 2px 6px rgba(0,0,0,.06);
-  }
-  .tape.t2{left:auto;right:-24px;top:40%;--tr:52deg;width:60px;height:22px}
-
-  /* ---------- footer ---------- */
-  footer{text-align:center;padding:30px 0 10px;color:var(--soft);font-weight:600}
-  footer .big{font-family:'Caveat',cursive;font-size:2.2rem;color:var(--deep);display:block;margin-bottom:6px}
-
-  /* ---------- música ---------- */
-  #bg-music{display:none}
-  .music-btn{
-    position:fixed;right:18px;bottom:18px;z-index:70;
-    width:52px;height:52px;border-radius:50%;border:1px solid #cfe8cb;
-    background:#ffffffcc;backdrop-filter:blur(6px);cursor:pointer;
-    font-size:22px;color:var(--deep);display:flex;align-items:center;justify-content:center;
-    box-shadow:0 10px 26px rgba(47,106,68,.25);transition:transform .2s ease;
-  }
-  .music-btn:hover{transform:scale(1.1)}
-  .music-btn.playing{animation:pulseM 1.8s ease-in-out infinite}
-  @keyframes pulseM{
-    0%,100%{box-shadow:0 10px 26px rgba(47,106,68,.25)}
-    50%{box-shadow:0 10px 34px rgba(47,106,68,.5)}
-  }
-
-  @media (max-width:600px){
-    section{margin:34px 0}
-    .hero{min-height:68vh}
-    .collage{gap:10px;padding:6px 0 16px}
-    .polaroid{width:calc(50% - 5px);padding:6px 6px 8px}
-    .tape{width:58px;height:18px;top:-8px}
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#040806">
+  <meta name="description" content="Un calendario de adviento romántico para celebrar diciembre juntitos, aunque estemos lejos.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💚%3C/text%3E%3C/svg%3E">
+  <title>Nuestro Diciembre Juntitos 💗</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div id="petals" aria-hidden="true"></div>
+  <!-- Atmósfera navideña de fondo -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="decor-layer" aria-hidden="true">
+    <span class="decor decor--heart decor--1">💚</span>
+    <span class="decor decor--star decor--1">✦</span>
+    <span class="decor decor--snow decor--1">❄</span>
+    <span class="decor decor--heart decor--2">💚</span>
+    <span class="decor decor--star decor--2">✧</span>
+    <span class="decor decor--snow decor--2">❄</span>
+    <span class="decor decor--heart decor--3">💚</span>
+    <span class="decor decor--star decor--3">✦</span>
+    <span class="decor decor--tree">🎄</span>
+    <span class="decor decor--gift">🎁</span>
+  </div>
+  <div id="floatingHearts" aria-hidden="true"></div>
 
-<main>
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="chip"><span class="heart">💚</span><span id="counter">calculando…</span></div>
-    <h1>Felices 4 mesecitos,<br>mi chiquita hermosaaa 🥺💚</h1>
-    <p class="sub">Hice esta pagina pensandito en ti, con un ramo de gerberas que no se marchitan nunca (como lo que siento por ti 🙈)</p>
-    <a class="scroll-hint" href="#ramo">baja poquito, hay algo para ti ↓</a>
-  </section>
-
-  <!-- ============ RAMO ============ -->
-  <section id="ramo" class="reveal">
-    <h2 class="sec-title">Un ramito de gerberas para ti</h2>
-    <div class="bouquet-wrap">
-      <svg id="bouquet" viewBox="0 0 420 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ramo de gerberas"></svg>
+  <!-- Modal de carga -->
+  <div id="loadingModal" class="loading-modal" role="dialog" aria-modal="true" aria-labelledby="loadingTitle">
+    <div id="loadingCard" class="loading-card" tabindex="0" role="button" aria-label="Toca para entrar a las sorpresas">
+      <img id="loadingImage" class="loading-image" src="assets/images/loading.jpg" alt="Un regalito especial para vos">
+      <div class="loading-copy">
+        <h1 id="loadingTitle">Un regalito para ti, mi amorcito 💗</h1>
+        <p>Aunque estemos lejitos, quiero acompañarte este mes con muchas sorpresas 💗</p>
+      </div>
+      <div class="loading-bar" aria-hidden="true"><span></span></div>
+      <p class="loading-label">Preparando tus sorpresitas…</p>
     </div>
-  </section>
+  </div>
 
-  <!-- ============ CARTA ============ -->
-  <section class="reveal">
-    <div class="letter">
-      <div class="seal">💚</div>
-      <p>Felices 4 mesecitos, mi chiquita hermosaaa. 🥺💗 Gracias por cada sonrisita, cada palabrita bonita y cada momentito que compartes conmigo. Me hace muy feliz tenerte en mi vida y seguir conociendo cada cosita de ti. Me encanta tu forma de ser, tus ocurrencias, tu ternura y esa manera tan bonita que tienes de hacer especiales nuestros diítas.</p>
-      <p>Admiro muchísimo la personita que eres y me siento muy afortunado de poder compartir este amor contigo. Espero que hoy tengas presente lo mucho que te amo y lo importante que eres para mí. Deseo que sigamos compartiendo muchísimos momentos, creando recuerdos preciosos y acompañándonos en cada pasito. Quiero seguir celebrando tus alegrías, apoyándote en tus sueños y llenándote de todo el cariño que mereces.</p>
-      <p>Estos cuatro mesecitos son una alegría enorme para mi corazoncito y me hace mucha ilusión pensar en todos los que todavía nos esperan. Te amooo muchísimo, mi amolcito. ¡Felices 4 meses, mi futura esposita! :3 💗🙈</p>
-      <div class="sign">— tu amolcito 🙈💚</div>
+  <!-- Calendario -->
+  <main id="app" class="screen app-screen is-visible" aria-hidden="false">
+    <section class="calendar-section" aria-labelledby="calendarTitle">
+      <h1 id="calendarTitle" class="calendar-title">Sorpresitas para vos, mi amor 💗</h1>
+
+      <div class="calendar" role="grid" aria-label="Calendario de adviento de diciembre">
+        <div class="weekdays" aria-hidden="true">
+          <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </div>
+    </section>
+
+    <p class="closing-note">Con mucho amor para ti mi amorcito</p>
+  </main>
+
+  <!-- Modal de sorpresas -->
+  <div id="surpriseModal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal aria-hidden="true"></div>
+    <div class="modal-card" role="document">
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="Cerrar sorpresa">×</button>
+      <div id="modalContent" class="modal-content"></div>
     </div>
-  </section>
+  </div>
 
-  <!-- ============ COLLAGE ============ -->
-  <section id="collage" class="reveal">
-    <h2 class="sec-title">La carita más linda 📸</h2>
-    <p class="sec-sub">un poquito de ti, mi persona favorita 💚</p>
-    <div class="collage" id="collageGrid"></div>
-  </section>
-</main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<footer>
-  <span class="big">Te amooo muchísimo, mi amolcito 💚🙈</span>
-  Feliz aniversario, mi futura esposita :3
-</footer>
-
-<div class="toast" id="toast" hidden></div>
-
-<!-- ============ MÚSICA DE FONDO ============ -->
-<audio id="bg-music" src="audio/Stray Kids 좋아해서 미안(Sorry, I Love You) Video.mp3" loop preload="auto"></audio>
-<button class="music-btn" id="musicBtn" title="Pausar / reanudar la música" aria-label="Pausar o reanudar la música">🎵</button>
-
-<script>
-/* =========================================================
-   ✏️  CONFIGURA AQUÍ (lo único que tienes que tocar):
-   ========================================================= */
-const FECHA_INICIO = new Date('2026-07-21T00:00:00');   // 💚 el día que empezaron (año-mes-día)
-
-/* ========================================================= */
-const PHOTOS = [   // tus fotos están en la carpeta "img"
-  { src:'img/14ebd32f-b492-4a77-a560-3a3ff7096934.jpg' },
-  { src:'img/5494d25a-a725-4488-9f99-ce0b9639f99a.jpg' },
-  { src:'img/7db923e7-ea47-4844-bfdb-0e2a494aea2e.jpg' },
-  { src:'img/2c649aa9-d43d-45c5-9e45-8eaef6573099.jpg' },
-  { src:'img/04a19857-7aa9-4670-ba4b-df22c5957670.jpg' },
-  { src:'img/980d84ba-d77c-49a1-8389-a1d9574aa881.jpg' },
-];
-/* ========================================================= */
-
-/* ---------- contador de tiempo junto ---------- */
-const counterEl = document.getElementById('counter');
-function tick(){
-  const now = new Date();
-  let ms = now - FECHA_INICIO;
-  if (ms < 0) ms = 0;
-  const d = Math.floor(ms / 864e5);
-  const h = Math.floor(ms / 36e5) % 24;
-  const m = Math.floor(ms / 6e4) % 60;
-  counterEl.textContent = `${d} días, ${h} horas y ${m} min siendo tu novio 💚`;
-}
-tick(); setInterval(tick, 15000);
-
-/* ---------- pétalos cayendo ---------- */
-const petalColors = ['#cfe8c9','#a8d5a2','#e3f2dd','#f2f8ec','#bfe0b8'];
-const petalsBox = document.getElementById('petals');
-const PETAL_PATH = 'M12 0 C19 7 19 18 12 26 C5 18 5 7 12 0 Z';
-for (let i = 0; i < 16; i++){
-  const fall = document.createElement('div');
-  fall.className = 'fall';
-  const size = 14 + Math.random()*20;
-  fall.style.left = Math.random()*100 + 'vw';
-  fall.style.animationDuration = (9 + Math.random()*9) + 's';
-  fall.style.animationDelay = (-Math.random()*18) + 's';
-  const col = petalColors[i % petalColors.length];
-  fall.innerHTML = `<svg width="${size}" height="${size*1.3}" viewBox="0 0 24 28">
-      <path d="${PETAL_PATH}" fill="${col}" opacity="${0.55+Math.random()*0.4}"/></svg>`;
-  const svg = fall.firstChild;
-  svg.style.animationDuration = (2.4 + Math.random()*2.4) + 's';
-  svg.style.animationDelay = (-Math.random()*3) + 's';
-  petalsBox.appendChild(fall);
-}
-
-/* =========================================================
-   🌸  GERBERAS REALISTAS (SVG generado, pétalo por pétalo)
-   ========================================================= */
-let uid = 0;
-const rnd = (a,b) => a + Math.random()*(b-a);
-
-function darken(hex, f=0.72){
-  const n = parseInt(hex.slice(1),16);
-  const r = Math.round(((n>>16)&255)*f), g = Math.round(((n>>8)&255)*f), b = Math.round((n&255)*f);
-  return `rgb(${r},${g},${b})`;
-}
-function petalPath(l, w){
-  const wl = w*rnd(0.9,1.05), wr = w*rnd(0.9,1.05);
-  return `M0 0 C ${-wl} ${-l*0.22} ${-wl*0.78} ${-l*0.8} 0 ${-l}
-          C ${wr*0.78} ${-l*0.8} ${wr} ${-l*0.22} 0 0 Z`;
-}
-
-/* una gerbera completa centrada en (0,0): 3 capas + centro con florecitas */
-function gerberaSVG(pal, scale, delay){
-  uid++;
-  const id = 'g'+uid;
-  const L = 100;
-  const layers = [
-    {n:22, l:1.00, w:0.115, base:pal.outer[0], tip:pal.outer[1], off:0,    under:true },
-    {n:22, l:0.97, w:0.120, base:pal.outer[0], tip:pal.outer[1], off:180/22, under:false},
-    {n:18, l:0.78, w:0.125, base:pal.mid[0],   tip:pal.mid[1],   off:10,   under:false},
-    {n:13, l:0.55, w:0.130, base:pal.inner[0], tip:pal.inner[1], off:14,   under:false},
-  ];
-  let s = `<defs>
-    ${layers.filter(x=>!x.under).map((ly,li)=>`
-      <linearGradient id="${id}p${li}" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="${ly.base}"/>
-        <stop offset="0.55" stop-color="${ly.base}"/>
-        <stop offset="1" stop-color="${ly.tip}"/>
-      </linearGradient>`).join('')}
-    <radialGradient id="${id}c" cx="0.42" cy="0.38" r="0.75">
-      <stop offset="0" stop-color="${pal.center[1]}"/>
-      <stop offset="0.65" stop-color="${pal.center[0]}"/>
-      <stop offset="1" stop-color="${darken(pal.center[0],0.6)}"/>
-    </radialGradient>
-  </defs>`;
-
-  for (const ly of layers){
-    const step = 360/ly.n;
-    for (let i=0;i<ly.n;i++){
-      const ang  = i*step + ly.off + rnd(-2.5,2.5);
-      const len  = L*ly.l*rnd(0.9,1.06);
-      const wid  = L*ly.w*rnd(0.88,1.1);
-      const fill = ly.under ? darken(ly.base,0.55) : `url(#${id}p${layers.filter(x=>!x.under).indexOf(ly)})`;
-      s += `<g transform="rotate(${ang})"><path d="${petalPath(len,wid)}" fill="${fill}"
-              stroke="${darken(ly.base,0.82)}" stroke-width="0.6" stroke-opacity="0.5"/>
-            <path d="M0 ${(-len*0.2).toFixed(1)} L0 ${(-len*0.66).toFixed(1)}"
-              stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.2" fill="none"/></g>`;
-    }
-  }
-  /* centro */
-  s += `<circle r="30" fill="url(#${id}c)"/>`;
-  s += `<circle r="30" fill="none" stroke="${darken(pal.center[0],0.55)}" stroke-width="2" stroke-opacity="0.8"/>`;
-  s += `<circle r="21" fill="none" stroke="${darken(pal.center[0],0.7)}" stroke-width="1.4" stroke-opacity="0.5"/>`;
-  for (let i=0;i<46;i++){
-    const a = rnd(0,Math.PI*2), r = rnd(4,27);
-    const x = Math.cos(a)*r, y = Math.sin(a)*r;
-    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rnd(1,2.3).toFixed(1)}"
-            fill="${i%2? pal.dots[0] : pal.dots[1]}" opacity="${rnd(0.55,0.95).toFixed(2)}"/>`;
-  }
-  s += `<ellipse cx="-9" cy="-11" rx="8" ry="5" fill="#fff" opacity="0.10" transform="rotate(-25)"/>`;
-
-  return `<g class="flower" style="animation-duration:${rnd(4.2,6.5).toFixed(1)}s;animation-delay:${-delay}s"
-            transform="translate(${0} ${0}) scale(${scale})">${s}</g>`;
-}
-
-/* ---------- paletas (¡gerberas de verdad!) ---------- */
-const PALETTES = {
-  white:    { outer:['#e9ede4','#ffffff'], mid:['#f1f4ec','#ffffff'], inner:['#f7faf3','#ffffff'],
-              center:['#4a3315','#7a5423'], dots:['#f2c14e','#ffe08a'] },
-  cream:    { outer:['#e3d3ae','#fbf4dd'], mid:['#ece0be','#fdf8e8'], inner:['#f5edd4','#fffaf0'],
-              center:['#5c3a0e','#8a5a1c'], dots:['#8a5a1c','#c98a2e'] },
-  sage:     { outer:['#9dbd8f','#ddefd3'], mid:['#b3cfa5','#e7f4de'], inner:['#cfe6c2','#f0f8ea'],
-              center:['#5a3a10','#8a6a1c'], dots:['#f2c14e','#ffe08a'] },
-  mint:     { outer:['#8fc9a8','#d5f2e2'], mid:['#a5d6ba','#e3f6ec'], inner:['#c4e6d2','#f0faf4'],
-              center:['#4a3315','#7a5423'], dots:['#f2c14e','#ffe08a'] },
-  pistachio:{ outer:['#b5d69a','#e9f5d8'], mid:['#c6e0ae','#f0f8e2'], inner:['#ddebcf','#f6fbee'],
-              center:['#5a3a10','#8a6a1c'], dots:['#f2c14e','#ffe08a'] },
-  moss:     { outer:['#7fa872','#c3dfa8'], mid:['#93b884','#d4e9bc'], inner:['#b2d0a0','#e6f3d6'],
-              center:['#3d2a08','#664812'], dots:['#e8b93c','#ffd97a'] },
-};
-
-/* ---------- armamos el ramo completo ---------- */
-(function buildBouquet(){
-  const svg = document.getElementById('bouquet');
-  let s = `<defs>
-    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ecd0a8"/><stop offset="1" stop-color="#d3a877"/>
-    </linearGradient>
-    <linearGradient id="paperBack" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d8b686"/><stop offset="1" stop-color="#bd9264"/>
-    </linearGradient>
-    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#5d8f52"/><stop offset="1" stop-color="#3f6b3a"/>
-    </linearGradient>
-    <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6fa05e"/><stop offset="1" stop-color="#41703c"/>
-    </linearGradient>
-    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8fc79a"/><stop offset="1" stop-color="#4a8f5c"/>
-    </linearGradient>
-  </defs>`;
-
-  /* tallos (curvados, detrás de todo) */
-  const stems = [
-    'M210 120 C 206 195 208 265 206 330',
-    'M120 180 C 140 240 170 290 196 332',
-    'M300 176 C 280 236 246 292 222 332',
-    'M148 108 C 166 185 186 265 200 330',
-    'M276 104 C 260 185 236 266 216 330',
-    'M96 250 C 128 282 164 312 194 332',
-    'M330 246 C 298 278 258 310 226 332',
-  ];
-  stems.forEach((d,i)=>{
-    s += `<path d="${d}" fill="none" stroke="url(#stem)" stroke-width="${i<3?7:6}" stroke-linecap="round"/>`;
-    s += `<path d="${d}" fill="none" stroke="#2e5129" stroke-width="2" stroke-linecap="round" opacity="0.35" transform="translate(2 0)"/>`;
-  });
-
-  /* ramitas de eucalipto */
-  const sprigs = [
-    {x:70,  y:285, r:-32, flip:1},
-    {x:356, y:282, r:32,  flip:-1},
-    {x:112, y:150, r:-18, flip:1},
-    {x:318, y:146, r:18,  flip:-1},
-  ];
-  sprigs.forEach(g=>{
-    let sprig = `<path d="M0 0 C 8 -24 10 -48 6 -70" fill="none" stroke="#4a7c46" stroke-width="2.4" stroke-linecap="round"/>`;
-    for (let i=0;i<6;i++){
-      const ty = -8 - i*11, tx = (i%2? 1:-1) * (7 + i*0.8) * g.flip;
-      sprig += `<circle cx="${tx}" cy="${ty}" r="${5.5 - i*0.45}" fill="#9ec492" stroke="#6d9a60" stroke-width="0.8"/>`;
-    }
-    s += `<g class="leaf" style="animation-duration:${rnd(4.5,6).toFixed(1)}s;animation-delay:-${g.r%3}s"
-            transform="translate(${g.x} ${g.y}) rotate(${g.r})">${sprig}</g>`;
-  });
-
-  /* hojitas verdes asomando */
-  const leaves = [
-    {x:88,  y:262, r:-40, sc:1.15, d:0},   {x:338, y:256, r:40,  sc:1.15, d:.8},
-    {x:112, y:300, r:-20, sc:0.9,  d:1.5}, {x:308, y:302, r:22,  sc:0.9,  d:.4},
-    {x:132, y:222, r:-58, sc:0.8,  d:2},   {x:290, y:220, r:58,  sc:0.8,  d:1.1},
-    {x:196, y:88,  r:-24, sc:0.75, d:2.3}, {x:228, y:84,  r:24,  sc:0.75, d:1.8},
-  ];
-  leaves.forEach(l=>{
-    s += `<g class="leaf" style="animation-duration:${rnd(4,6).toFixed(1)}s;animation-delay:${-l.d}s"
-            transform="translate(${l.x} ${l.y}) rotate(${l.r}) scale(${l.sc})">
-      <path d="M0 0 C 16 -16 46 -20 66 -6 C 48 12 16 12 0 0 Z" fill="url(#leafG)" stroke="#33602f" stroke-width="1" stroke-opacity=".5"/>
-      <path d="M4 -1 C 26 -6 44 -8 60 -5" fill="none" stroke="#2e5129" stroke-width="1.6" opacity=".45"/>
-    </g>`;
-  });
-
-  /* botones de gerbera aún sin abrir */
-  const buds = [
-    {x:66,  y:212, r:-28}, {x:358, y:208, r:28},
-    {x:246, y:80,  r:8},   {x:172, y:76,  r:-10},
-  ];
-  buds.forEach((b,i)=>{
-    s += `<g class="leaf" style="animation-duration:${rnd(4.5,6.5).toFixed(1)}s;animation-delay:${-i*0.7}s"
-            transform="translate(${b.x} ${b.y}) rotate(${b.r})">
-      <path d="M0 0 C -11 -7 -11 -24 0 -31 C 11 -24 11 -7 0 0 Z" fill="#a9c98f" stroke="#6d9a60" stroke-width="1"/>
-      <path d="M0 -29 C -3 -24 -3 -14 0 -9 C 3 -14 3 -24 0 -29 Z" fill="#e8f3d8" opacity="0.85"/>
-      <path d="M-8 -5 C -4 -3 4 -3 8 -5" fill="none" stroke="#4a7c46" stroke-width="1.6" stroke-linecap="round"/>
-    </g>`;
-  });
-
-  /* puntitos tipo baby's breath */
-  [[104,160],[322,158],[246,66],[170,64],[84,240],[344,238]].forEach(([bx,by])=>{
-    s += `<g opacity="0.9">`;
-    for(let i=0;i<10;i++){
-      const a=rnd(0,6.28), r=rnd(4,24);
-      s += `<circle cx="${(bx+Math.cos(a)*r).toFixed(1)}" cy="${(by+Math.sin(a)*r*0.7).toFixed(1)}"
-               r="${rnd(2,3.4).toFixed(1)}" fill="#fff" stroke="#e8d5dc" stroke-width=".6"/>`;
-    }
-    s += `</g>`;
-  });
-
-  /* papel kraft que envuelve el ramo */
-  s += `<path d="M136 468 C 152 390 160 344 163 312 L 262 312 C 268 356 282 424 296 470 Z" fill="url(#paperBack)"/>`;
-  s += `<path d="M108 486 C 138 402 152 350 155 306 L 268 306 C 274 356 290 430 308 490 Z" fill="url(#paper)"/>`;
-  s += `<path d="M155 306 L 268 306 L 264 322 L 159 322 Z" fill="#c69a6d" opacity="0.85"/>`;
-  s += `<path d="M155 306 L 180 322 M268 306 L 244 322" stroke="#a97e52" stroke-width="1.4" opacity=".5"/>`;
-  s += `<path d="M150 340 C 190 356 236 356 272 342" fill="none" stroke="#b98d60" stroke-width="1.6" opacity=".5"/>`;
-  s += `<path d="M136 430 C 190 448 250 446 300 434" fill="none" stroke="#b98d60" stroke-width="1.4" opacity=".35"/>`;
-
-  /* lacito rosa */
-  s += `<g transform="translate(211 344)">
-    <path d="M-8 6 C -34 44 -44 66 -50 84 L -28 76 C -20 54 -12 32 -3 14 Z" fill="url(#ribbon)" stroke="#3a6f47" stroke-width="1.5"/>
-    <path d="M8 6 C 34 44 44 66 50 84 L 28 76 C 20 54 12 32 3 14 Z" fill="url(#ribbon)" stroke="#3a6f47" stroke-width="1.5"/>
-    <path d="M-4 2 C -42 -34 -74 -10 -44 8 C -26 18 -10 10 -4 2 Z" fill="url(#ribbon)" stroke="#3a6f47" stroke-width="1.5"/>
-    <path d="M4 2 C 42 -34 74 -10 44 8 C 26 18 10 10 4 2 Z" fill="url(#ribbon)" stroke="#3a6f47" stroke-width="1.5"/>
-    <path d="M-30 -8 C -44 -12 -52 -4 -46 4" fill="none" stroke="#d9f0d5" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-    <path d="M30 -8 C 44 -12 52 -4 46 4" fill="none" stroke="#d9f0d5" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-    <ellipse rx="9" ry="8" fill="#5aa06b" stroke="#3a6f47" stroke-width="1.5"/>
-    <ellipse cx="-2.5" cy="-2.5" rx="3.5" ry="2.5" fill="#bfe6c4" opacity=".8"/>
-  </g>`;
-
-  /* las flores (las más bonitas al final para quedar encima) */
-  const heads = [
-    {x:120, y:180, s:0.78, pal:'sage',      d:0.6},
-    {x:300, y:176, s:0.80, pal:'cream',     d:1.1},
-    {x:148, y:108, s:0.66, pal:'mint',      d:1.6},
-    {x:276, y:104, s:0.68, pal:'pistachio', d:2.1},
-    {x:96,  y:250, s:0.52, pal:'cream',     d:2.5},
-    {x:330, y:246, s:0.54, pal:'sage',      d:2.9},
-    {x:210, y:120, s:1.05, pal:'white',     d:0.0},
-  ];
-  heads.forEach(h=>{
-    s += `<g transform="translate(${h.x} ${h.y})">${gerberaSVG(PALETTES[h.pal], h.s, h.d)}</g>`;
-  });
-
-  svg.innerHTML = s;
-})();
-
-/* ---------- tocar el ramo: lluvia de hojitas ---------- */
-document.getElementById('bouquet').addEventListener('click', (e)=>{
-  for (let i=0;i<10;i++){
-    const h = document.createElement('span');
-    h.className = 'burst';
-    h.textContent = ['💚','🌿','🍀','💚','🌱'][i % 5];
-    h.style.left = (e.clientX - 12) + 'px';
-    h.style.top  = (e.clientY - 12) + 'px';
-    document.body.appendChild(h);
-    const dx = rnd(-90,90), dy = rnd(-140,-60), rot = rnd(-120,120);
-    h.animate([
-      { transform:'translate(0,0) rotate(0deg) scale(.6)', opacity:1 },
-      { transform:`translate(${dx}px,${dy}px) rotate(${rot}deg) scale(1.15)`, opacity:0 }
-    ], { duration: rnd(900,1500), easing:'cubic-bezier(.2,.7,.3,1)' }).onfinish = ()=>h.remove();
-  }
-});
-
-/* ---------- collage ---------- */
-const grid = document.getElementById('collageGrid');
-const ROT = [-5,4,-3,6,-6,3,-4,5];
-PHOTOS.forEach((p,i)=>{
-  const card = document.createElement('div');
-  card.className = 'polaroid';
-  const rot = ROT[i % ROT.length];
-  card.style.setProperty('--rot', rot+'deg');
-  card.style.setProperty('--tr', (rot>0? -6 : 5)+'deg');
-  card.innerHTML = `
-    <span class="tape"></span>
-    <div class="ph"><img alt="fotito de ella 💚" src="${p.src}"></div>`;
-  const img = card.querySelector('img');
-  img.onerror = () => {
-    img.parentElement.innerHTML =
-      `<div class="ph-fb"><span>💚</span><small>agrega tu foto:<br>${p.src}</small></div>`;
-  };
-  card.addEventListener('click', ()=> card.animate(
-    [{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],
-    {duration:350, easing:'ease-out'}
-  ));
-  grid.appendChild(card);
-});
-
-/* ---------- revelar secciones al hacer scroll ---------- */
-const io = new IntersectionObserver(es=>{
-  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
-},{threshold:0.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* =========================================================
-   🎵  MÚSICA DE FONDO
-   (los navegadores bloquean el sonido al abrir la página,
-    así que arranca con el primer toque/click si hace falta)
-   ========================================================= */
-const music    = document.getElementById('bg-music');
-const musicBtn = document.getElementById('musicBtn');
-
-music.volume = 0.55;   // 🔊 bajita para que no moleste (0 a 1)
-
-function musicPlayingUI(){
-  musicBtn.textContent = '🎵';
-  musicBtn.classList.add('playing');
-}
-function musicPausedUI(){
-  musicBtn.textContent = '🔇';
-  musicBtn.classList.remove('playing');
-}
-
-/* intento de autoplay al abrir la página */
-music.play().then(musicPlayingUI).catch(()=>{ /* se activará con el primer toque */ });
-
-/* si el navegador lo bloqueó, arranca con la primera interacción */
-const FIRST_EVENTS = ['pointerdown','keydown','touchstart'];
-function startOnFirstTouch(){
-  if (music.paused){
-    music.play().then(musicPlayingUI).catch(()=>{});
-  }
-}
-FIRST_EVENTS.forEach(ev=>window.addEventListener(ev, startOnFirstTouch, {once:true}));
-
-/* botoncito flotante para pausar / reanudar */
-musicBtn.addEventListener('pointerdown', e=>e.stopPropagation()); // no cuenta como "primer toque"
-musicBtn.addEventListener('click', ()=>{
-  if (music.paused){
-    music.play().then(musicPlayingUI).catch(()=>{});
-  } else {
-    music.pause();
-    musicPausedUI();
-  }
-});
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
